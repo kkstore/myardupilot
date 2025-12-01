@@ -43,12 +43,12 @@ Engineered, tested, and manufactured in Taiwan, the Morakot Flight Controller me
 UART Mapping
 The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 - SERIAL0 -> USB (MAVLink2)
-- SERIAL1 -> USART1 (VTX, DMA-enabled)
-- SERIAL2 -> USART2 (Telem, DMA-enabled)
-- SERIAL3 -> USART3(S.BUS, DMA-enabled)
+- SERIAL1 -> USART1 (DisplayPort, DMA-enabled)
+- SERIAL2 -> USART2 (MAVLink1-Telem1, DMA-enabled)
+- SERIAL3 -> USART3(MAVLink2-Telem2(default)/S.BUS, DMA-enabled)
 - SERIAL4 -> UART5 (GPS, DMA-enabled)
-- SERIAL5->  USART6 (ESCTelemetry2, DMA-enabled)
-- SERIAL6 -> UART7 (Telem2/ ESCTelemetry1, DMA-enabled)
+- SERIAL5->  USART6 (ESCTelemetry1, DMA-enabled)
+- SERIAL6 -> UART7 (MAVLink-Telem3 (default), DMA-enabled)
 - SERIAL7 -> UART8 (RC Input,  DMA-enabled)
 
 ### VTX Support
