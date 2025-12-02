@@ -44,12 +44,14 @@ UART Mapping
 The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 - SERIAL0 -> USB (MAVLink2)
 - SERIAL1 -> USART1 (DisplayPort, DMA-enabled)
-- SERIAL2 -> USART2 (MAVLink1-Telem1, DMA-enabled)
-- SERIAL3 -> USART3(MAVLink2-Telem2(default)/S.BUS, DMA-enabled)
+- SERIAL2 -> USART2 (MAVLink2-Telem1, DMA-enabled)
+- SERIAL3 -> USART3 (MAVLink2-Telem2(default)/S.BUS, DMA-enabled)
 - SERIAL4 -> UART5 (GPS, DMA-enabled)
-- SERIAL5->  USART6 (ESCTelemetry1, DMA-enabled)
-- SERIAL6 -> UART7 (MAVLink-Telem3 (default), DMA-enabled)
+- SERIAL5->  USART6 (ESCTelemetry on PWM1 connector, DMA-enabled)
+- SERIAL6 -> UART7 (MAVLink2-Telem3 (default), DMA-enabled)
 - SERIAL7 -> UART8 (RC Input,  DMA-enabled)
+
+RTS/CTS flow control is available on UART7.
 
 ### VTX Support
 The JST-GH 7p connector supports a DJI Air Unit / HD VTX connection. Protocol defaults to DisplayPort. Pin 1 of the connector is 12v so be careful not to connect this to a peripheral that can not tolerate this voltage.
@@ -65,29 +67,29 @@ The JST-GH 7p connector supports a DJI Air Unit / HD VTX connection. Protocol de
 - [Morakot documentation](https://taiphoon-com.gitbook.io/taiphoon.com-docs/flight-stack/morakot-flight-controller)
 
 ## Connetions
-#### PWM1 UART7 - 8 Pin JST-GH
+#### ESC1 UART7 - 8 Pin JST-GH
 | Pin | Signal Name     | Voltage      |
 |-----|-----------------|--------------|
 | 1   | VBAT IN         | 12V-33.6V    |
 | 2   | UART7_RX_EXT    | 3.3V         |
 | 3   | GND             | 3.3V         |
-| 4   | CURR_IN_EXT     | 3.3V         |
-| 5   | FMU_TIM1_CH4_EXT| 3.3V         |
-| 6   | FMU_TIM1_CH3_EXT| 3.3V         |
-| 7   | FMU_TIM1_CH2_EXT| 3.3V         |
-| 8   | FMU_TIM1_CH1_EXT| 3.3V         |
+| 4   | CURRENT         | 3.3V         |
+| 5   | MOTOR/SERVO 1   | 3.3V         |
+| 6   | MOTOR/SERVO 2   | 3.3V         |
+| 7   | MOTOR/SERVO 3   | 3.3V         |
+| 8   | MOTOR/SERVO 4   | 3.3V         |
 
-#### PWM2 UART6 - 8 Pin JST-GH
+#### ESC2 UART6 - 8 Pin JST-GH
 | Pin | Signal Name     | Voltage      |
 |-----|-----------------|--------------|
 | 1   | VBAT IN         | 12V-33.6V    |
-| 2   | UART6_RX_EXT    | 3.3V         |
-| 3   | GND             | 3.3V         |
-| 4   | CURR_IN_EXT     | 3.3V         |
-| 5   | FMU_TIM2_CH1_EXT| 3.3V         |
-| 6   | FMU_TIM2_CH2_EXT| 3.3V         |
-| 7   | FMU_TIM2_CH3_EXT| 3.3V         |
-| 8   | FMU_TIM2_CH4_EXT| 3.3V         |
+| 2   | GND             | 3.3V         |
+| 3   | CURRENT         | 3.3V         |
+| 4   | MOTOR/SERVO 5   | 3.3V         |
+| 5   | MOTOR/SERVO 6   | 3.3V         |
+| 6   | MOTOR/SERVO 7   | 3.3V         |
+| 7   | MOTOR/SERVO 8   | 3.3V         |
+| 8   | MOTOR/SERVO 9   | 3.3V         |
 
 
 #### CAN - 4 Pin JST-GH
@@ -159,51 +161,19 @@ Note: connector pinout not in same order as standard HD VTX cabling
 
 ## RC Input
 
-RC input is received through the UART interface and supports CRSF, ELRS, and S.BUS signals.
+RC input is via SERIAL7 on the RC connector. Unidirectional protocols can be connected to R8. Bi-Directional Protocols will use the T8 pin also.
+- PPM is supported.  
+- SBUS/DSM/SRXL connects to the RX3 pin.  
+- FPort requires connection to TX3. Set :ref:`SERIAL7_OPTIONS<SERIAL3_OPTIONS>` = 7  
+- CRSF/ELRS also requires both TX3 and RX3 connections and provides telemetry automatically.
+In order to use the SBUS pin on the HD VTX connector, you must change SERIAL7_PROTOCOL to something other than "23" and set SERILA3_PROTOCOL to "23".
 
-ArduPilot Configuration
-
-In ArduPilot, the following parameters must be configured:
-
-- Use VTX RX interface as RC input
-```
-SERIAL7_OPTIONS,0
-SERIAL7_PROTOCOL,23
-
-# To disable RC input on Serial7:
-
-SERIAL7_BAUD,115
-SERIAL7_OPTIONS,0
-SERIAL7_PROTOCOL,-1
-
-# To enable VTX RC input on Serial3 (CRSF / ELRS):
-
-SERIAL3_BAUD,115
-SERIAL3_OPTIONS,0
-SERIAL3_PROTOCOL,-1
-
-# To enable VTX RC input on Serial3 (S.BUS):
-
-SERIAL3_BAUD,115
-SERIAL3_OPTIONS,1
-SERIAL3_PROTOCOL,23
-```
-
-- Use RC input interface as RC input
-```
-# disable VTX RC input on Serial3
-SERIAL3_BAUD,115
-SERIAL3_OPTIONS,0
-SERIAL3_PROTOCOL,-1
-
-# Enable RC input on Serial7(CSRF、ELRS)
-SERIAL7_BAUD,115
-SERIAL7_OPTIONS,0
-SERIAL7_PROTOCOL,23
-```
 
 ## Compass
 The Morakot has a built-in compass. Due to potential interference, the autopilot is usually used with an external I2C compass as part of a GPS/Compass combination and the internal compass disabled.
+
+## OSD
+DisplayPort OSD is enabled by default on the HD VTX connector.
 
 ## Firmware
 Firmware for this board can be found here in sub-folders labeled “Morakot”
