@@ -32,8 +32,7 @@ Engineered, tested, and manufactured in Taiwan, the Morakot Flight Controller me
 - LED Indicators
 - Battery voltage indicator LED
 - MicroSD Slot
-- USA Built
-- 8x motor outputs
+- 9x motor outputs
 - 8x UART
 - 1x I2C
 - 1x CAN
@@ -47,7 +46,7 @@ The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the receive p
 - SERIAL2 -> USART2 (MAVLink2-Telem1, DMA-enabled)
 - SERIAL3 -> USART3 (MAVLink2-Telem2(default)/S.BUS, DMA-enabled)
 - SERIAL4 -> UART5 (GPS, DMA-enabled)
-- SERIAL5->  USART6 (ESCTelemetry on PWM1 connector, DMA-enabled)
+- SERIAL5 -> USART6 (ESCTelemetry on PWM1 connector, DMA-enabled)
 - SERIAL6 -> UART7 (MAVLink2-Telem3 (default), DMA-enabled)
 - SERIAL7 -> UART8 (RC Input,  DMA-enabled)
 
@@ -71,7 +70,7 @@ The JST-GH 7p connector supports a DJI Air Unit / HD VTX connection. Protocol de
 | Pin | Signal Name     | Voltage      |
 |-----|-----------------|--------------|
 | 1   | VBAT IN         | 12V-33.6V    |
-| 2   | UART7_RX_EXT    | 3.3V         |
+| 2   | UART7_RX        | 3.3V         |
 | 3   | GND             | 3.3V         |
 | 4   | CURRENT         | 3.3V         |
 | 5   | MOTOR/SERVO 1   | 3.3V         |
@@ -104,20 +103,20 @@ The JST-GH 7p connector supports a DJI Air Unit / HD VTX connection. Protocol de
 | Pin | Signal Name         | Voltage |
 |-----|---------------------|---------|
 | 1   | 5.0V                | 5.0V    |
-| 2   | UART5_TX_GPS1_EXT   | 3.3V    |
-| 3   | UART5_RX_GPS1_EXT   | 3.3V    |
-| 4   | I2C1_SCL_GPS1_EXT   | 3.3V    |
-| 5   | I2C1_SDA_GPS1_EXT   | 3.3V    |
+| 2   | UART5_TX            | 3.3V    |
+| 3   | UART5_RX            | 3.3V    |
+| 4   | I2C1_SCL            | 3.3V    |
+| 5   | I2C1_SDA            | 3.3V    |
 | 6   | GND                 | GND     |
 
 #### UART(TELEM) - 6 Pin JST-GH
 | Pin | Signal Name           | Voltage |
 |-----|-----------------------|---------|
 | 1   | 5.0V                  | 5.0V    |
-| 2   | UART7_TX_TELEM1_EXT   | 3.3V    |
-| 3   | UART7_RX_TELEM1_EXT   | 3.3V    |
-| 4   | UART7_CTS_TELEM1_EXT  | 3.3V    |
-| 5   | UART7_RTS_TELEM1_EXT  | 3.3V    |
+| 2   | UART7_TX              | 3.3V    |
+| 3   | UART7_RX              | 3.3V    |
+| 4   | UART7_CTS             | 3.3V    |
+| 5   | UART7_RTS             | 3.3V    |
 | 6   | GND                   | GND     |
 
 #### VTX - 7 Pin JST-GH
@@ -127,19 +126,19 @@ Note: connector pinout not in same order as standard HD VTX cabling
 | 1   | VIDEO                 |         |
 | 2   | 12.0V                 | 12.0V   |
 | 3   | GND                   | GND     |
-| 4   | USART1_RX_TELEM1_EXT  | 3.3V    |
-| 5   | USART1_TX_TELEM1_EXT  | 3.3V    |
+| 4   | USART1_RX             | 3.3V    |
+| 5   | USART1_TX             | 3.3V    |
 | 6   | GND                   | 3.3V    |
-| 7   | USART3_RX_TELEM3_EXT  | GND     |
+| 7   | USART3_RX             | GND     |
 
 #### SPI (OSD or IMU) - 6 Pin JST-SH
 | Pin | Signal Name         | Voltage |
 |-----|---------------------|---------|
 | 1   | 5.0V                | 5.0V    |
-| 2   | SPI4_MOSI_EXT       | 3.3V    |
-| 3   | SPI4_MISO_EXT       | 3.3V    |
-| 4   | SPI4_SCK_EXT        | 3.3V    |
-| 5   | SPI4_CS_EXT         | 3.3V    |
+| 2   | SPI4_MOSI           | 3.3V    |
+| 3   | SPI4_MISO           | 3.3V    |
+| 4   | SPI4_SCK            | 3.3V    |
+| 5   | SPI4_CS             | 3.3V    |
 | 6   | GND                 | GND     |
 
 
@@ -147,8 +146,8 @@ Note: connector pinout not in same order as standard HD VTX cabling
 | Pin | Signal Name         | Voltage |
 |-----|---------------------|---------|
 | 1   | 5.0V                | 5.0V    |
-| 2   | UART8_RX_TELEM8_EXT | 3.3V    |
-| 3   | UART8_TX_TELEM8_EXT | 3.3V    |
+| 2   | UART8_RX            | 3.3V    |
+| 3   | UART8_TX            | 3.3V    |
 | 4   | GND                 | GND     |
 
 #### ETH - 4 Pin JST-GH
