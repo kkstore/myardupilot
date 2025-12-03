@@ -151,11 +151,11 @@ public:
     /// get_action - getter for user requested action on limit breach
     Action get_action() const { return _action; }
 
-    /// get_safe_alt - returns maximum safe altitude (i.e. alt_max - margin)
-    float get_safe_alt_max_m() const { return _alt_max_m - _margin_m; }
+    /// get_safe_alt - returns maximum safe altitude in relative frame (i.e. alt_max - margin)
+    float get_safe_alt_max_m() const { return _safe_alt_max_m; }
 
-    /// get_safe_alt_min_m - returns the minimum safe altitude (i.e. alt_min + margin)
-    float get_safe_alt_min_m() const { return _alt_min_m + _margin_m; }
+    /// get_safe_alt_min_m - returns the minimum safe altitude in relative frame (i.e. alt_min + margin)
+    float get_safe_alt_min_m() const { return _safe_alt_min_m; }
 
     /// get_radius_m - returns the fence radius in meters
     float get_radius_m() const { return _circle_radius_m.get(); }
@@ -294,6 +294,8 @@ private:
     // other internal variables
     float           _home_distance_m;   // distance from home in meters (provided by main code)
     float           _fence_distance_m;  // distance to the nearest fence
+    float           _safe_alt_max_m;    // calculated safe alt max
+    float           _safe_alt_min_m;    // calculated safe alt min
 
     // breach information
     uint8_t         _breached_fences;       // bitmask holding the fence types that were breached (i.e. AC_FENCE_TYPE_ALT_MIN, AC_FENCE_TYPE_CIRCLE)

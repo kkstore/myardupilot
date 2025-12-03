@@ -615,7 +615,6 @@ bool AC_Fence::get_alt_U_in_frame(float &alt, Location::AltFrame alt_frame) cons
         // no terrain available
         return false;
 #endif
-        // note that unknown frames are treated as ABOVE_HOME
     }
     }
     return true;
@@ -640,6 +639,15 @@ bool AC_Fence::check_fence_alt_max()
 
     // record distance above/below breach
     _alt_max_breach_distance_m = _curr_alt_u_m - _alt_max_m;
+
+    // update safe alt max, failure to get home will have already breached above
+    if (_alt_max_type == Location::AltFrame::ABSOLUTE) {
+        float home_alt;
+        UNUSED_RESULT(AP::ahrs().get_home().get_alt_m(Location::AltFrame::ABSOLUTE, home_alt));
+        _safe_alt_max_m = _alt_max_m - home_alt - _margin_m;
+    } else {
+        _safe_alt_max_m = _alt_max_m - _margin_m;
+    }
 
     // check if we are over the altitude fence
     if (_curr_alt_u_m >= _alt_max_m) {
@@ -693,6 +701,15 @@ bool AC_Fence::check_fence_alt_min()
 
     // record distance above/below breach
     _alt_min_breach_distance_m = _alt_min_m - _curr_alt_u_m;
+
+    // update safe alt max, failure to get home will have already breached above
+    if (_alt_min_type == Location::AltFrame::ABSOLUTE) {
+        float home_alt;
+        UNUSED_RESULT(AP::ahrs().get_home().get_alt_m(Location::AltFrame::ABSOLUTE, home_alt));
+        _safe_alt_min_m = _alt_min_m - home_alt - _margin_m;
+    } else {
+        _safe_alt_min_m = _alt_min_m - _margin_m;
+    }
 
     // check if we are under the altitude fence
     if (_curr_alt_u_m <= _alt_min_m) {
@@ -970,7 +987,7 @@ bool AC_Fence::check_destination_within_fence(const Location& loc)
     // Altitude fence check - Fence Ceiling
     if ((get_enabled_fences() & AC_FENCE_TYPE_ALT_MAX)) {
         int32_t alt_above_home_cm;
-        if (loc.get_alt_cm(Location::AltFrame::ABOVE_HOME, alt_above_home_cm)) {
+        if (loc.get_alt_cm(_alt_max_type, alt_above_home_cm)) {
             if ((alt_above_home_cm * 0.01f) > _alt_max_m) {
                 return false;
             }
@@ -980,7 +997,7 @@ bool AC_Fence::check_destination_within_fence(const Location& loc)
     // Altitude fence check - Fence Floor
     if ((get_enabled_fences() & AC_FENCE_TYPE_ALT_MIN)) {
         int32_t alt_above_home_cm;
-        if (loc.get_alt_cm(Location::AltFrame::ABOVE_HOME, alt_above_home_cm)) {
+        if (loc.get_alt_cm(_alt_min_type, alt_above_home_cm)) {
             if ((alt_above_home_cm * 0.01f) < _alt_min_m) {
                 return false;
             }
