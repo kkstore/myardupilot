@@ -230,6 +230,9 @@ private:
     /// check_fence_circle - true if circle fence has been newly breached
     bool check_fence_circle();
 
+    /// update safe alt min
+    void update_safe_alt_min();
+
     /// record_breach - update breach bitmask, time and count
     void record_breach(uint8_t fence_type);
 

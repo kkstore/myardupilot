@@ -628,6 +628,19 @@ bool AC_Fence::get_alt_U_in_frame(float &alt, Location::AltFrame alt_frame) cons
     return true;
 }
 
+// update safe alt min
+void AC_Fence::update_safe_alt_min()
+{
+    // update safe alt min, failure to get home will have already breached above
+    if (_alt_min_type == Location::AltFrame::ABSOLUTE) {
+        float home_alt;
+        UNUSED_RESULT(AP::ahrs().get_home().get_alt_m(Location::AltFrame::ABSOLUTE, home_alt));
+        _safe_alt_min_m = _alt_min_m - home_alt - _margin_m;
+    } else {
+        _safe_alt_min_m = _alt_min_m - _margin_m;
+    }
+}
+
 /// returns true if we have freshly breached the maximum altitude
 /// fence; also may set up a fallback fence which, if breached, will
 /// cause the altitude fence to be freshly breached
@@ -710,14 +723,8 @@ bool AC_Fence::check_fence_alt_min()
     // record distance above/below breach
     _alt_min_breach_distance_m = _alt_min_m - _curr_alt_u_m;
 
-    // update safe alt max, failure to get home will have already breached above
-    if (_alt_min_type == Location::AltFrame::ABSOLUTE) {
-        float home_alt;
-        UNUSED_RESULT(AP::ahrs().get_home().get_alt_m(Location::AltFrame::ABSOLUTE, home_alt));
-        _safe_alt_min_m = _alt_min_m - home_alt - _margin_m;
-    } else {
-        _safe_alt_min_m = _alt_min_m - _margin_m;
-    }
+    // update safe alt min, failure to get home will have already breached above
+    update_safe_alt_min();
 
     // check if we are under the altitude fence
     if (_curr_alt_u_m <= _alt_min_m) {
@@ -773,6 +780,9 @@ bool AC_Fence::auto_enable_fence_floor()
         // if we can't get the alt then don't enable yet
         return true;
     }
+
+    // update safe alt min, failure to get home will have already breached above
+    update_safe_alt_min();
 
     // check if we are over the altitude fence
     if (!floor_enabled() && _curr_alt_u_m >= get_safe_alt_min_m()) {
