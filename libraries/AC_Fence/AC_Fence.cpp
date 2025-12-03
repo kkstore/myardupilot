@@ -467,6 +467,14 @@ bool AC_Fence::pre_arm_check_alt(char *failure_msg, const uint8_t failure_msg_le
         hal.util->snprintf(failure_msg, failure_msg_len, "Invalid FENCE_ALT_MIN value");
         return false;
     }
+
+    AP_Terrain* terrain = AP::terrain();
+    if ((_alt_min_type == Location::AltFrame::ABOVE_TERRAIN || _alt_max_type == Location::AltFrame::ABOVE_TERRAIN)
+        && (terrain == nullptr || !terrain->enabled() || !terrain->pre_arm_checks(failure_msg, failure_msg_len))) {
+        hal.util->snprintf(failure_msg, failure_msg_len, "Terrain fences enabled, but no terrain");
+        return false;
+    }
+
     return true;
 }
 
@@ -1156,6 +1164,11 @@ void AC_Fence::manual_recovery_start()
 {
     // return immediate if we haven't breached a fence
     if (!_breached_fences) {
+        return;
+    }
+
+    // Not armed so return
+    if (!hal.util->get_soft_armed()) {
         return;
     }
 
